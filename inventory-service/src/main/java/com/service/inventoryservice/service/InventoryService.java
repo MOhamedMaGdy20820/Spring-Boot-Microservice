@@ -21,13 +21,6 @@ public class InventoryService {
     @Transactional(readOnly = true)
     @SneakyThrows
     public List<InventoryResponse> isInStock(List<String> skuCode) {
-        log.info("Wait started");
-
-        int delay = ThreadLocalRandom.current().nextInt(0, 4001);
-        log.info("Sleeping for " + delay + " ms");
-        Thread.sleep(delay);
-
-        log.info("Wait ended");
 
         List<InventoryResponse> inventoryResponses = inventoryRepository.findBySkuCodeIn(skuCode).stream()
                 .map(inventory ->
@@ -36,8 +29,6 @@ public class InventoryService {
                                 .isInStock(inventory.getQuantity() > 0)
                                 .build()
                 ).toList();
-
-        log.info("Wait ended");
         return inventoryResponses;
     }
 
