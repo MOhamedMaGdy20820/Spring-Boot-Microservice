@@ -1,4 +1,4 @@
-package com.service.product_service;
+package com.service.productservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

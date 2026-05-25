@@ -1,9 +1,9 @@
-package com.service.product_service.controller;
+package com.service.productservice.controller;
 
 
-import com.service.product_service.dto.ProductRequest;
-import com.service.product_service.dto.ProductResponse;
-import com.service.product_service.service.ProductService;
+import com.service.productservice.dto.ProductRequest;
+import com.service.productservice.dto.ProductResponse;
+import com.service.productservice.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

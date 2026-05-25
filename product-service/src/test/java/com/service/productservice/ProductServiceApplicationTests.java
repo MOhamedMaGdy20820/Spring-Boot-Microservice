@@ -1,8 +1,8 @@
-package com.service.product_service;
+package com.service.productservice;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.service.product_service.dto.ProductResponse;
-import com.service.product_service.repository.ProductReps;
+import com.service.productservice.dto.ProductResponse;
+import com.service.productservice.repository.ProductReps;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

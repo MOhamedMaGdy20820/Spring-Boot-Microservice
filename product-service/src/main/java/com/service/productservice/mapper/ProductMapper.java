@@ -1,8 +1,8 @@
-package com.service.product_service.mapper;
+package com.service.productservice.mapper;
 
-import com.service.product_service.dto.ProductRequest;
-import com.service.product_service.dto.ProductResponse;
-import com.service.product_service.model.Product;
+import com.service.productservice.dto.ProductRequest;
+import com.service.productservice.dto.ProductResponse;
+import com.service.productservice.model.Product;
 
 public class ProductMapper {
     public static ProductRequest mapRequest(Product product) {

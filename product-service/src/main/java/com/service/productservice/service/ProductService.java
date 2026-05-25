@@ -1,10 +1,10 @@
-package com.service.product_service.service;
+package com.service.productservice.service;
 
-import com.service.product_service.dto.ProductRequest;
-import com.service.product_service.dto.ProductResponse;
-import com.service.product_service.mapper.ProductMapper;
-import com.service.product_service.model.Product;
-import com.service.product_service.repository.ProductReps;
+import com.service.productservice.dto.ProductRequest;
+import com.service.productservice.dto.ProductResponse;
+import com.service.productservice.mapper.ProductMapper;
+import com.service.productservice.model.Product;
+import com.service.productservice.repository.ProductReps;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

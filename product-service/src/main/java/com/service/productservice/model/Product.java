@@ -1,4 +1,4 @@
-package com.service.product_service.model;
+package com.service.productservice.model;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

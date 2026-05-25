@@ -1,4 +1,4 @@
-package com.service.product_service.dto;
+package com.service.productservice.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

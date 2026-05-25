@@ -1,6 +1,6 @@
-package com.service.product_service.repository;
+package com.service.productservice.repository;
 
-import com.service.product_service.model.Product;
+import com.service.productservice.model.Product;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
