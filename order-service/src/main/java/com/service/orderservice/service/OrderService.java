@@ -25,7 +25,7 @@ public class OrderService {
 
 
     private final OrderRepository orderRepository;
-    private final WebClient webClient;
+    private final WebClient.Builder webClientBuilder;
 
 
     public String placeOrder(OrderRequest orderRequest) {
@@ -44,13 +44,12 @@ public class OrderService {
                 .map(OrderLineItems::getSkuCode)
                 .toList();
 
-        InventoryResponse[] inventoryResponseArray = webClient.
-                get().
-                uri("http://localhost:8082/api/v1/inventory" ,
-                        uriBuilder -> uriBuilder.queryParam("skuCode", skuCodes).build()).
-                retrieve().
-                bodyToMono(InventoryResponse[].class).
-                block();
+        InventoryResponse[] inventoryResponseArray = webClientBuilder.build().get()
+                .uri("http://inventory-service/api/v1/inventory",
+                        uriBuilder -> uriBuilder.queryParam("skuCode", skuCodes).build())
+                .retrieve()
+                .bodyToMono(InventoryResponse[].class)
+                .block();
 
         boolean allProductsInStock = Arrays.stream(inventoryResponseArray)
                 .allMatch(InventoryResponse::isInStock) && inventoryResponseArray.length == skuCodes.size();
