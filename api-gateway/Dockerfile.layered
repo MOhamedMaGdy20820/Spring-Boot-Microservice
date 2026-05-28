@@ -1,0 +1,35 @@
+# Stage 1: Use Java 17 base image to build the application
+FROM eclipse-temurin:17.0.4.1_1-jre as builder
+
+# Set working directory inside the container
+WORKDIR extracted
+
+# Copy the built JAR file from the target folder and rename it to app.jar
+ADD target/*.jar app.jar
+
+# Extract the JAR file into layers (dependencies, loader, application, etc.)
+# This helps reduce final image size and improve caching
+RUN java -Djarmode=layertools -jar app.jar extract
+
+#-----------------------------------------------------------------------------------------------------------------------
+
+# Stage 2: Final image to run the application
+FROM eclipse-temurin:17.0.4.1_1-jre
+
+# Set the working directory for the running application
+WORKDIR application
+
+# Copy each extracted layer from the builder stage
+COPY --from=builder extracted/dependencies/ ./
+COPY --from=builder extracted/spring-boot-loader/ ./
+COPY --from=builder extracted/snapshot-dependencies/ ./
+COPY --from=builder extracted/application/ ./
+
+# Expose port 8080 for external access
+EXPOSE 8080
+
+# Define the startup command to run the Spring Boot application
+ENTRYPOINT ["java", "org.springframework.boot.loader.JarLauncher"]
+
+
+#  docker build -t apigateway-layered -f Dockerfile.layered
