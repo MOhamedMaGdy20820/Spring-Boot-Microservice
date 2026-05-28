@@ -5,17 +5,17 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.program</groupId>
-        <artifactId>microservices-new</artifactId>
+        <artifactId>e-commerce-microservices-project</artifactId>
         <version>1.0-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <groupId>com.programming.rechie.apigateway</groupId>
     <artifactId>api-gateway</artifactId>
+    <name>api-gateway</name>
+    <description>api-gatewayr</description>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <java.version>17</java.version>
     </properties>
 
     <dependencies>
