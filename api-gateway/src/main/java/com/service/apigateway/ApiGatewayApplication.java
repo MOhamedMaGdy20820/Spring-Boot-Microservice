@@ -1,4 +1,4 @@
-package com.programming.techie.apigateway;
+package com.service.apigateway;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
