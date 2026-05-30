@@ -24,7 +24,7 @@ public class InventoryService {
 
         log.info("Wait started");
 
-        int delay = ThreadLocalRandom.current().nextInt(0, 10000);
+        int delay = ThreadLocalRandom.current().nextInt(0, 4001);
         log.info("Sleeping for " + delay + " ms");
         Thread.sleep(delay);
 
