@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: 'spring-cloud-services'
+    metrics_path: '/actuator/prometheus'
+
+    eureka_sd_configs:
+      - server: 'http://discovery-server:8761/eureka'
+        basic_auth:
+          username: 'eureka'
+          password: 'password'
+    relabel_configs:
+      - source_labels: [__meta_eureka_app_instance_ip_addr, __meta_eureka_app_instance_metadata_management_port]
+        target_label: __address__
+        separator: ;
+        regex: '([^;]+);(.+)'
+        replacement: '${1}:${2}'
+      - source_labels: [__meta_eureka_service]
+        target_label: job
