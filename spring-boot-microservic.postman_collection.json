@@ -1,0 +1,757 @@
+{
+  "info": {
+    "_postman_id": "8cf30843-a514-4f6b-9978-38edf9c8229a",
+    "name": "spring-boot-microservic",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "32809442"
+  },
+  "item": [
+    {
+      "name": "product",
+      "item": [
+        {
+          "name": "get all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/v1/product",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get by id",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Sample Product\",\r\n  \"price\": 19.1,\r\n  \"description\": \"A description of the sample product\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/product/68bc268826a040e2d588d82c",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "product",
+                "68bc268826a040e2d588d82c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Iphone 13\",\r\n  \"price\": 1200,\r\n  \"description\": \"A description of Iphone 13\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/v1/product/68bc268826a040e2d588d82c",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "v1",
+                "product",
+                "68bc268826a040e2d588d82c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Iphone 13\",\r\n  \"price\": 1200,\r\n  \"description\": \"A description of Iphone 13\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/api/v1/product/68bc268826a040e2d588d82c",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product",
+                "68bc268826a040e2d588d82c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"java\",\n  \"price\": 500,\n  \"description\": \"java spring boot\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:2809/api/v1/product",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "2809",
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "order",
+      "item": [
+        {
+          "name": "add",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderLineItemsDtoList\": [\r\n        {\r\n            \"skuCode\": \"Iphone 13\",\r\n            \"price\": 1200.05,\r\n            \"quantity\": 2\r\n        }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"laptop\",\r\n        //     \"price\": 15000.00,\r\n        //     \"quantity\": 1\r\n        // }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"computer\",\r\n        //     \"price\": 2500.8,\r\n        //     \"quantity\": 5\r\n        // }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/v1/order",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "v1",
+                "order"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "api-gateway secure",
+      "item": [
+        {
+          "name": "add order",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientSecret",
+                  "value": "c43cOETZq10s3T0IvLSJTGnfNcJse4eL",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm/protocol/openid-connect/token",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "clientId",
+                  "value": "spring-cloud-client",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid offline_access",
+                  "type": "string"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenType",
+                  "value": "",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "state",
+                  "value": "ew34er-344fgfg-5gfgfg",
+                  "type": "string"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderLineItemsDtoList\": [\r\n        {\r\n            \"skuCode\": \"Iphone 13\",\r\n            \"price\": 1200.05,\r\n            \"quantity\": 2\r\n        }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"laptop\",\r\n        //     \"price\": 15000.00,\r\n        //     \"quantity\": 1\r\n        // }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"computer\",\r\n        //     \"price\": 2500.8,\r\n        //     \"quantity\": 5\r\n        // }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8181/api/v1/order",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8181",
+              "path": [
+                "api",
+                "v1",
+                "order"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add product",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientSecret",
+                  "value": "w7UGhLaCfSvSuFtk1Vf2eupWm7H8nurB",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm/protocol/openid-connect/token",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "clientId",
+                  "value": "spring-cloud-client",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid offline_access",
+                  "type": "string"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenType",
+                  "value": "",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "state",
+                  "value": "ew34er-344fgfg-5gfgfg",
+                  "type": "string"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"java\",\n  \"price\": 500,\n  \"description\": \"java spring boot\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8181/api/v1/product",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8181",
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "api-gateway secure docker",
+      "item": [
+        {
+          "name": "add order",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientSecret",
+                  "value": "c43cOETZq10s3T0IvLSJTGnfNcJse4eL",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm/protocol/openid-connect/token",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "clientId",
+                  "value": "spring-cloud-client",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid offline_access",
+                  "type": "string"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenType",
+                  "value": "",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "state",
+                  "value": "ew34er-344fgfg-5gfgfg",
+                  "type": "string"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderLineItemsDtoList\": [\r\n        {\r\n            \"skuCode\": \"Iphone 13\",\r\n            \"price\": 1200.05,\r\n            \"quantity\": 2\r\n        }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"laptop\",\r\n        //     \"price\": 15000.00,\r\n        //     \"quantity\": 1\r\n        // }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"computer\",\r\n        //     \"price\": 2500.8,\r\n        //     \"quantity\": 5\r\n        // }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8181/api/v1/order",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8181",
+              "path": [
+                "api",
+                "v1",
+                "order"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add product",
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientSecret",
+                  "value": "w7UGhLaCfSvSuFtk1Vf2eupWm7H8nurB",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm/protocol/openid-connect/token",
+                  "type": "string"
+                },
+                {
+                  "key": "client_authentication",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "clientId",
+                  "value": "spring-cloud-client",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid offline_access",
+                  "type": "string"
+                },
+                {
+                  "key": "authUrl",
+                  "value": "http://localhost:8080/realms/spring-boot-microservices-realm",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenType",
+                  "value": "",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                },
+                {
+                  "key": "state",
+                  "value": "ew34er-344fgfg-5gfgfg",
+                  "type": "string"
+                },
+                {
+                  "key": "useBrowser",
+                  "value": true,
+                  "type": "boolean"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"java\",\n  \"price\": 500,\n  \"description\": \"java spring boot\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8181/api/v1/product",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8181",
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "api-gateway",
+      "item": [
+        {
+          "name": "add order",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderLineItemsDtoList\": [\r\n        {\r\n            \"skuCode\": \"Iphone 13\",\r\n            \"price\": 1200.05,\r\n            \"quantity\": 2\r\n        }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"laptop\",\r\n        //     \"price\": 15000.00,\r\n        //     \"quantity\": 1\r\n        // }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"computer\",\r\n        //     \"price\": 2500.8,\r\n        //     \"quantity\": 5\r\n        // }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8181/api/v1/order",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8181",
+              "path": [
+                "api",
+                "v1",
+                "order"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "add product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"java\",\n  \"price\": 500,\n  \"description\": \"java spring boot\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8181/api/v1/product",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8181",
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "item": [
+        {
+          "name": "get by skucode",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderLineItemsDtoList\": [\r\n        {\r\n            \"skuCode\": \"123\",\r\n            \"price\": 12.4,\r\n            \"quantity\": 5\r\n        },\r\n        {\r\n            \"skuCode\": \"456\",\r\n            \"price\": 2.7,\r\n            \"quantity\": 8\r\n        },\r\n        {\r\n            \"skuCode\": \"789\",\r\n            \"price\": 25.08,\r\n            \"quantity\": 1\r\n        }\r\n    ]\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/v1/inventory/iphone 14",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "v1",
+                "inventory",
+                "iphone 14"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get all product Copy",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "oauth2",
+              "oauth2": [
+                {
+                  "key": "clientSecret",
+                  "value": "SCusMaJ4N6azu4Xbo9eDwaOS9eDA2olV",
+                  "type": "string"
+                },
+                {
+                  "key": "accessTokenUrl",
+                  "value": "http://keycloak:8080/realms/spring-boot-microservices-realm/protocol/openid-connect/token",
+                  "type": "string"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid offline_access",
+                  "type": "string"
+                },
+                {
+                  "key": "clientId",
+                  "value": "spring-cloud-client",
+                  "type": "string"
+                },
+                {
+                  "key": "tokenName",
+                  "value": "token",
+                  "type": "string"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "string"
+                },
+                {
+                  "key": "addTokenTo",
+                  "value": "header",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"orderLineItemsDtoList\": [\r\n        {\r\n            \"skuCode\": \"Iphone 13\",\r\n            \"price\": 1200.05,\r\n            \"quantity\": 2\r\n        }\r\n        // ,\r\n        // {\r\n        //     \"skuCode\": \"laptop\",\r\n        //     \"price\": 15000.00,\r\n        //     \"quantity\": 1\r\n        // },\r\n        // {\r\n        //     \"skuCode\": \"computer\",\r\n        //     \"price\": 2500.8,\r\n        //     \"quantity\": 5\r\n        // }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8181/api/inventory/iphone 14",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8181",
+              "path": [
+                "api",
+                "inventory",
+                "iphone 14"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
